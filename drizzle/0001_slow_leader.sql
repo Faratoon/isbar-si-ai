@@ -1,0 +1,22 @@
+CREATE TABLE `generations` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`userId` int NOT NULL,
+	`taskId` varchar(128),
+	`title` varchar(120),
+	`prompt` text,
+	`style` varchar(256),
+	`genre` varchar(64),
+	`mood` varchar(64),
+	`tempo` varchar(32),
+	`lyrics` text,
+	`status` enum('PENDING','TEXT_SUCCESS','FIRST_SUCCESS','SUCCESS','FAILED') NOT NULL DEFAULT 'PENDING',
+	`audioUrl` text,
+	`streamAudioUrl` text,
+	`imageUrl` text,
+	`duration` float,
+	`instrumental` int DEFAULT 0,
+	`errorMessage` text,
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	CONSTRAINT `generations_id` PRIMARY KEY(`id`)
+);
