@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { useAuth } from "@/_core/hooks/useAuth";
+import { getLoginUrl } from "@/const";
 import { Button } from "@/components/ui/button";
 import { Link, useLocation } from "wouter";
-import { Home, MessageSquare, GraduationCap, BookOpen, LogOut, Menu, X, Sparkles, Bot, Moon, CalendarCheck } from "lucide-react";
+import { Home, MessageSquare, GraduationCap, BookOpen, LogOut, Menu, X, Bot, Moon, CalendarCheck } from "lucide-react";
 import LoginModal from "@/components/LoginModal";
 
 // Google icon inline
@@ -92,22 +93,15 @@ export default function Navbar() {
                 </div>
               ) : (
                 <div className="flex items-center gap-2">
-                  <button
-                    onClick={() => setLoginOpen(true)}
-                    className="hidden sm:flex items-center gap-2 px-3 py-2 rounded-lg bg-white text-gray-800 text-sm font-medium hover:bg-gray-100 active:scale-95 transition-all duration-150 shadow-sm"
+                  {/* Big prominent Google login button */}
+                  <a
+                    href={getLoginUrl()}
+                    className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-gray-800 font-bold text-sm hover:bg-gray-50 active:scale-[0.97] transition-all duration-150 shadow-lg ring-1 ring-white/30 hover:ring-white/60"
                   >
                     <GoogleIcon />
-                    <span>Google</span>
-                  </button>
-
-                  <Button
-                    size="sm"
-                    onClick={() => setLoginOpen(true)}
-                    className="gap-1.5 bg-primary hover:bg-primary/90 font-semibold"
-                  >
-                    <Sparkles className="w-4 h-4" />
-                    Soo gal
-                  </Button>
+                    <span className="hidden sm:inline">Soo gal Google-ka</span>
+                    <span className="sm:hidden">Login</span>
+                  </a>
                 </div>
               )}
 
@@ -140,13 +134,14 @@ export default function Navbar() {
                 </Link>
               ))}
               {!isAuthenticated && (
-                <button
-                  onClick={() => { setMobileOpen(false); setLoginOpen(true); }}
-                  className="w-full flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-medium text-primary hover:bg-primary/10 transition-all"
+                <a
+                  href={getLoginUrl()}
+                  onClick={() => setMobileOpen(false)}
+                  className="w-full flex items-center gap-3 px-3 py-3 rounded-xl bg-white text-gray-800 font-bold text-sm shadow-md"
                 >
-                  <Sparkles className="w-4 h-4" />
-                  Soo gal
-                </button>
+                  <GoogleIcon />
+                  Soo gal Google-ka
+                </a>
               )}
             </div>
           )}
